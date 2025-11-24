@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Equity Vesting Visualizer",
+  "description": "An interactive tool to visualize stock option vesting schedules with cliff periods, blackout windows, and dynamic value calculation.",
+  "requestFramePermissions": []
+}

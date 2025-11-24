@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Equity Vesting Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Base Settings */
+      body {
+        background-color: #0f172a;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1e293b; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #475569; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #64748b; 
+      }
+
+      /* Custom Slider - The "Time Scrubber" */
+      input[type=range] {
+        -webkit-appearance: none; 
+        background: transparent; 
+      }
+      
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 24px;
+        width: 24px;
+        border-radius: 50%;
+        background: #ffffff;
+        cursor: pointer;
+        margin-top: -10px; 
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 5px rgba(59, 130, 246, 0.5);
+        border: 2px solid #3b82f6;
+        transition: transform 0.1s;
+      }
+
+      input[type=range]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+
+      input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 4px;
+        cursor: pointer;
+        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+        border-radius: 2px;
+      }
+
+      /* Coin Stack 3D Effect */
+      .coin-stack-3d {
+        position: relative;
+        transform-style: preserve-3d;
+      }
+      
+      .coin-face-front {
+        background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.1) 100%);
+        backdrop-filter: blur(4px);
+      }
+
+      /* Animations */
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0px); }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes glow-pulse {
+        0% { box-shadow: 0 0 5px rgba(234, 179, 8, 0.2); }
+        50% { box-shadow: 0 0 20px rgba(234, 179, 8, 0.6); }
+        100% { box-shadow: 0 0 5px rgba(234, 179, 8, 0.2); }
+      }
+      .animate-glow-pulse {
+        animation: glow-pulse 2s infinite;
+      }
+
+      @keyframes locked-pulse {
+        0% { box-shadow: 0 0 5px rgba(239, 68, 68, 0.2); }
+        50% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.8); }
+        100% { box-shadow: 0 0 5px rgba(239, 68, 68, 0.2); }
+      }
+      .animate-locked-pulse {
+        animation: locked-pulse 1s infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-900 text-slate-100 antialiased">
+    <div id="root"></div>
+  </body>
+</html>
